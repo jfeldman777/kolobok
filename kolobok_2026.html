@@ -197,6 +197,17 @@ canvas { display: block; }
 .quick-nav{position:fixed;top:10px;right:12px;z-index:5001;display:flex;gap:8px}
 .quick-nav a,.quick-nav button{width:36px;height:34px;border-radius:999px;border:1px solid #334155;background:rgba(11,18,32,.78);color:#e2e8f0;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;font-weight:700;cursor:pointer}
 .quick-nav svg{width:18px;height:18px;fill:none;stroke:#e2e8f0;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* RU/EN switch + Discourse FAB (top-left) */
+.lang-switch{position:fixed;top:max(10px,env(safe-area-inset-top,0px));left:max(12px,env(safe-area-inset-left,0px));display:inline-flex;border:1px solid #cbd5e1;border-radius:999px;overflow:hidden;background:#fff;z-index:6100;box-shadow:0 4px 20px rgba(0,0,0,.35)}
+.lang-btn{border:none;background:transparent;color:#1a1f28;font-family:inherit;font-size:.72rem;font-weight:700;letter-spacing:.04em;padding:7px 12px;cursor:pointer;line-height:1}
+.lang-btn:hover{background:#eef2f8}
+.lang-btn.is-active{background:#2563eb;color:#fff}
+.lang-btn.is-active:hover{background:#2563eb}
+#discourse-fab{position:fixed;top:max(10px,env(safe-area-inset-top,0px));left:calc(max(12px,env(safe-area-inset-left,0px)) + 84px);z-index:6100;width:34px;height:34px;border-radius:50%;border:2px solid #fff;background:linear-gradient(180deg,#2dd4bf 0%,#0f766e 100%);color:#fff;cursor:pointer;box-shadow:0 4px 20px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.08);padding:0;display:flex;align-items:center;justify-content:center;text-decoration:none;-webkit-user-select:none;user-select:none;box-sizing:border-box}
+#discourse-fab:hover{border-color:#E8A020}
+#discourse-fab:active{transform:scale(.96)}
+#discourse-fab svg{width:17px;height:17px;display:block}
 #extras-modal { display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.8); z-index:4500; align-items:center; justify-content:center; }
 #extras-modal.open { display:flex; }
 #gamepad-setup-modal { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.82); z-index:4550; align-items:center; justify-content:center; padding:16px; padding-bottom:max(16px, env(safe-area-inset-bottom)); }
@@ -259,33 +270,50 @@ canvas { display: block; }
 </style>
 </head>
 <body>
-<div class="quick-nav" aria-label="Быстрая навигация">
-  <a href="index.html" aria-label="Вернуться на главную" title="На главную">
+<div class="lang-switch" role="group" aria-label="Language">
+  <button type="button" class="lang-btn is-active" data-lang-set="ru" aria-pressed="true">RU</button>
+  <button type="button" class="lang-btn" data-lang-set="en" aria-pressed="false">EN</button>
+</div>
+<a
+  id="discourse-fab"
+  href="https://jfeldman777.github.io/gala/index.html?p=3.7.1.1"
+  data-i18n-aria="discourseFabAria"
+  data-i18n-title="discourseFabAria"
+  aria-label="Вернуться в Дискурс"
+  title="Вернуться в Дискурс"
+>
+  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+    <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 5.2c-1.6-1-3.7-1.6-6.2-1.6v12.2c2.5 0 4.6.6 6.2 1.6 1.6-1 3.7-1.6 6.2-1.6V3.6c-2.5 0-4.6.6-6.2 1.6z"/>
+    <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 5.2v12.2M5.8 3.6v12.2M18.2 3.6v12.2"/>
+  </svg>
+</a>
+<div class="quick-nav" data-i18n-aria="quickNavAria" aria-label="Быстрая навигация">
+  <a href="index.html" data-i18n-aria="navHomeAriaFull" data-i18n-title="navHomeTitle" aria-label="Вернуться на главную" title="На главную">
     <svg viewbox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"></path><path d="M5.5 9.8V21h13V9.8"></path><path d="M10 21v-6h4v6"></path></svg>
   </a>
-  <button type="button" aria-label="Показать правила" title="Правила" onclick="if(typeof showHelp==='function'){showHelp();}else{var b=document.getElementById('rules-open');if(b)b.click();}">?</button>
+  <button type="button" data-i18n-aria="navRulesAria" data-i18n-title="navRulesTitle" aria-label="Показать правила" title="Правила" onclick="if(typeof showHelp==='function'){showHelp();}else{var b=document.getElementById('rules-open');if(b)b.click();}">?</button>
 </div>
 <div id="app">
-  <div class="app-nav-bar"><a href="index.html" class="home-link">На главную</a></div>
-  <div class="screen-title-bar">Колобок и его команда</div>
+  <div class="app-nav-bar"><a href="index.html" class="home-link" data-i18n="navHomeTitle">На главную</a></div>
+  <div class="screen-title-bar" data-i18n="pageTitle">Колобок и его команда</div>
   <div id="setup">
     <div class="row">
-      <label>Имя игрока</label>
-      <input type="text" id="player-name" placeholder="Введи имя" maxlength="20"
+      <label data-i18n="labelPlayerName">Имя игрока</label>
+      <input type="text" id="player-name" placeholder="Введи имя" data-i18n-placeholder="placeholderEnterName" maxlength="20"
         style="flex:1;padding:8px 10px;font-size:14px;border-radius:8px;border:1px solid #444;background:#222;color:#fff;outline:none;">
     </div>
     <div class="row">
-      <label>Размер доски</label>
+      <label data-i18n="labelBoardSize">Размер доски</label>
       <input type="range" id="n-slider" min="9" max="16" value="15" step="1">
       <span id="n-out" class="val">15×15</span>
     </div>
     <div class="row">
-      <label>Стен</label>
+      <label data-i18n="labelWalls">Стен</label>
       <input type="range" id="wall-slider" min="5" max="28" value="14" step="1">
       <span id="wall-out" class="val">14%</span>
     </div>
     <div class="row">
-      <label>Начальный этап</label>
+      <label data-i18n="labelStartStage">Начальный этап</label>
       <div style="display:flex;gap:6px;flex-wrap:wrap;" id="stage-btns">
         <button class="stage-sel active" onclick="selectStage(1)">1</button>
         <button class="stage-sel" onclick="selectStage(2)">2</button>
@@ -298,46 +326,46 @@ canvas { display: block; }
         <button class="stage-sel" onclick="selectStage(9)">9</button>
       </div>
     </div>
-    <button type="button" id="setup-extras-btn" onclick="showExtras()" style="padding:12px;font-size:14px;font-weight:600;cursor:pointer;border-radius:10px;border:1px solid #6a5a28;background:#2a2410;color:#E8A020;">+ Дополнительно — число NPC</button>
-    <button type="button" id="setup-gamepad-btn" onclick="openGamepadSetup()" style="padding:12px;font-size:14px;font-weight:600;cursor:pointer;border-radius:10px;border:1px solid #3d6b50;background:#142218;color:#a8e0b8;">🎮 Геймпад — настройка и проверка</button>
+    <button type="button" id="setup-extras-btn" onclick="showExtras()" data-i18n="btnExtrasSetup" style="padding:12px;font-size:14px;font-weight:600;cursor:pointer;border-radius:10px;border:1px solid #6a5a28;background:#2a2410;color:#E8A020;">+ Дополнительно — число NPC</button>
+    <button type="button" id="setup-gamepad-btn" onclick="openGamepadSetup()" data-i18n="btnGamepadSetupFull" style="padding:12px;font-size:14px;font-weight:600;cursor:pointer;border-radius:10px;border:1px solid #3d6b50;background:#142218;color:#a8e0b8;">🎮 Геймпад — настройка и проверка</button>
     <div class="row" style="align-items:flex-start;">
-      <label style="padding-top:4px;">Запись</label>
+      <label style="padding-top:4px;" data-i18n="labelRecording">Запись</label>
       <div style="flex:1;display:flex;flex-direction:column;gap:8px;min-width:0;">
         <label style="display:flex;align-items:center;gap:8px;cursor:pointer;min-width:0;">
           <input type="checkbox" id="replay-record-check" style="width:18px;height:18px;accent-color:#E8A020;flex-shrink:0;">
-          <span style="color:#ddd;font-size:13px;line-height:1.35;">Писать партию — потом <b>«Сохранить запись»</b> в меню игры и отправить файл в мессенджер</span>
+          <span style="color:#ddd;font-size:13px;line-height:1.35;" data-i18n-html="recordHintHtml">Писать партию — потом <b>«Сохранить запись»</b> в меню игры и отправить файл в мессенджер</span>
         </label>
-        <button type="button" id="replay-pick-file-btn" style="padding:10px;font-size:14px;font-weight:600;cursor:pointer;border-radius:10px;border:1px solid #4a5a78;background:#151a28;color:#9eb8e8;">Открыть запись (.json) — просмотр на этом устройстве</button>
+        <button type="button" id="replay-pick-file-btn" data-i18n="btnOpenReplay" style="padding:10px;font-size:14px;font-weight:600;cursor:pointer;border-radius:10px;border:1px solid #4a5a78;background:#151a28;color:#9eb8e8;">Открыть запись (.json) — просмотр на этом устройстве</button>
         <input type="file" id="replay-file-input" accept="application/json,.json" style="display:none;">
-        <button type="button" id="setup-save-replay" onclick="exportReplayRecording()" style="display:none;padding:10px;font-size:14px;font-weight:600;cursor:pointer;border-radius:10px;border:1px solid #6a5a28;background:#2a2410;color:#E8A020;">💾 Сохранить накопленную запись (.json)</button>
-        <p style="font-size:11px;color:#888;margin:0;line-height:1.45;">Файл можно прикрепить в Telegram / почту и открыть на телефоне или ПК через кнопку выше. В просмотре: стрелки ◀ ▶ на клавиатуре, кнопки на панели.</p>
+        <button type="button" id="setup-save-replay" onclick="exportReplayRecording()" data-i18n="btnSaveReplaySetup" style="display:none;padding:10px;font-size:14px;font-weight:600;cursor:pointer;border-radius:10px;border:1px solid #6a5a28;background:#2a2410;color:#E8A020;">💾 Сохранить накопленную запись (.json)</button>
+        <p style="font-size:11px;color:#888;margin:0;line-height:1.45;" data-i18n="replayFileHint">Файл можно прикрепить в Telegram / почту и открыть на телефоне или ПК через кнопку выше. В просмотре: стрелки ◀ ▶ на клавиатуре, кнопки на панели.</p>
       </div>
     </div>
-    <button id="start-btn">Начать игру</button>
-    <button onclick="showLeaderboard()" style="padding:10px;font-size:14px;cursor:pointer;border-radius:10px;border:1px solid #444;background:#1e1e1e;color:#aaa;">🏆 Таблица чемпионов</button>
+    <button id="start-btn" data-i18n="btnStartGame">Начать игру</button>
+    <button onclick="showLeaderboard()" data-i18n="btnLeaderboard" style="padding:10px;font-size:14px;cursor:pointer;border-radius:10px;border:1px solid #444;background:#1e1e1e;color:#aaa;">🏆 Таблица чемпионов</button>
   </div>
   <div id="game">
-    <div class="app-nav-bar game-nav-bar"><a href="index.html" class="home-link">На главную</a></div>
-    <div id="screen-title" class="screen-title-bar">Колобок и его команда</div>
+    <div class="app-nav-bar game-nav-bar"><a href="index.html" class="home-link" data-i18n="navHomeTitle">На главную</a></div>
+    <div id="screen-title" class="screen-title-bar" data-i18n="pageTitle">Колобок и его команда</div>
     <div id="top-bar">
-      <span id="sb">Этап <span id="stage-num">1</span></span>
+      <span id="sb"><span data-i18n="stageLabel">Этап</span> <span id="stage-num">1</span></span>
       <span id="hero-panel"></span>
       <span id="msg"></span>
-      <button type="button" id="desktop-menu-btn" onclick="openMenu()">☰ Меню</button>
-      <button type="button" id="mobile-menu-btn" onclick="openMenu()" aria-label="Меню">☰</button>
+      <button type="button" id="desktop-menu-btn" onclick="openMenu()" data-i18n="btnMenuDesktop">☰ Меню</button>
+      <button type="button" id="mobile-menu-btn" onclick="openMenu()" data-i18n-aria="ariaMenu" aria-label="Меню">☰</button>
     </div>
     <div id="panels-bar"><!-- panels drawn by JS --></div>
-    <div id="replay-toolbar" class="replay-toolbar" aria-label="Просмотр записи">
-      <button type="button" onclick="replaySeek(-1)" title="Кадр назад (←)">◀</button>
-      <button type="button" onclick="replaySeek(1)" title="Кадр вперёд (→)">▶</button>
-      <button type="button" id="replay-auto-btn" onclick="toggleReplayAuto(this)" title="Автопрокрутка кадров">▶ Авто</button>
+    <div id="replay-toolbar" class="replay-toolbar" data-i18n-aria="replayToolbarAria" aria-label="Просмотр записи">
+      <button type="button" onclick="replaySeek(-1)" data-i18n-title="titleFrameBack" title="Кадр назад (←)">◀</button>
+      <button type="button" onclick="replaySeek(1)" data-i18n-title="titleFrameForward" title="Кадр вперёд (→)">▶</button>
+      <button type="button" id="replay-auto-btn" onclick="toggleReplayAuto(this)" data-i18n-title="titleAutoPlay" data-i18n="btnAutoPlay" title="Автопрокрутка кадров">▶ Авто</button>
       <span id="replay-pos" style="font-size:12px;color:#E8A020;font-weight:700;white-space:nowrap;">1 / 1</span>
       <span id="replay-tag" style="font-size:11px;color:#888;max-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">—</span>
-      <button type="button" onclick="exitReplayToSetup()" style="margin-left:auto;">Выход</button>
+      <button type="button" onclick="exitReplayToSetup()" data-i18n="btnExitReplay" style="margin-left:auto;">Выход</button>
     </div>
     <div id="canvas-wrap">
       <div id="board-stack">
-        <canvas id="c" tabindex="0" aria-label="Игровое поле"></canvas>
+        <canvas id="c" tabindex="0" data-i18n-aria="ariaBoard" aria-label="Игровое поле"></canvas>
         <div id="ctrl">
           <div id="ctrl-dpad">
             <div id="ctrl-row1"><button type="button" id="btn-up" onclick="pmove(0,-1)">↑</button></div>
@@ -347,7 +375,7 @@ canvas { display: block; }
               <button type="button" id="btn-right" onclick="pmove(1,0)">→</button>
             </div>
           </div>
-          <div id="ctrl-s9pad" aria-label="Цифры режима этапа 9">
+          <div id="ctrl-s9pad" data-i18n-aria="ariaStage9Digits" aria-label="Цифры режима этапа 9">
             <div id="ctrl-s9-grid">
               <button type="button" class="s9-key" data-s9ix="0" onclick="pressS9PadIndex(0)">1</button>
               <button type="button" class="s9-key" data-s9ix="1" onclick="pressS9PadIndex(1)">2</button>
@@ -372,87 +400,87 @@ canvas { display: block; }
 <!-- Menu overlay -->
 <div id="menu-overlay" onclick="if(event.target===this)closeMenu()">
   <div id="menu-box">
-    <div class="screen-title-bar">Колобок и его команда</div>
-    <button id="stop-btn" onclick="toggleStop();closeMenu()">⏸ Стоп</button>
-    <button onclick="resetStage();closeMenu()">↺ Сброс этапа</button>
-    <button onclick="showHelp();closeMenu()">? Правила</button>
-    <button onclick="fullReset();closeMenu()">⏮ В начало</button>
-    <button onclick="goToSetup();closeMenu()">⚙ Настройки</button>
-    <button type="button" onclick="showExtras();closeMenu()">+ Дополнительно — число NPC</button>
-    <button type="button" onclick="openGamepadSetup();closeMenu()">🎮 Геймпад — настройка</button>
-    <button type="button" id="menu-save-replay" onclick="exportReplayRecording();closeMenu();" style="display:none">💾 Сохранить запись для отправки (.json)</button>
-    <button id="menu-close" onclick="closeMenu()">Закрыть</button>
+    <div class="screen-title-bar" data-i18n="pageTitle">Колобок и его команда</div>
+    <button id="stop-btn" onclick="toggleStop();closeMenu()" data-i18n="btnStop">⏸ Стоп</button>
+    <button onclick="resetStage();closeMenu()" data-i18n="btnResetStageMenu">↺ Сброс этапа</button>
+    <button onclick="showHelp();closeMenu()" data-i18n="btnRulesMenu">? Правила</button>
+    <button onclick="fullReset();closeMenu()" data-i18n="btnToStart">⏮ В начало</button>
+    <button onclick="goToSetup();closeMenu()" data-i18n="btnSettings">⚙ Настройки</button>
+    <button type="button" onclick="showExtras();closeMenu()" data-i18n="btnExtrasSetup">+ Дополнительно — число NPC</button>
+    <button type="button" onclick="openGamepadSetup();closeMenu()" data-i18n="btnGamepadSetupMenu">🎮 Геймпад — настройка</button>
+    <button type="button" id="menu-save-replay" onclick="exportReplayRecording();closeMenu();" data-i18n="btnSaveReplayMenu" style="display:none">💾 Сохранить запись для отправки (.json)</button>
+    <button id="menu-close" onclick="closeMenu()" data-i18n="btnCloseMenu">Закрыть</button>
   </div>
 </div>
 
 <div id="gamepad-setup-modal" role="dialog" aria-modal="true" aria-labelledby="gamepad-setup-title" onclick="if(event.target===this)closeGamepadSetup()">
   <div id="gamepad-setup-box" onclick="event.stopPropagation()">
-    <button type="button" id="gamepad-setup-close" onclick="closeGamepadSetup()" aria-label="Закрыть">✕</button>
-    <h2 id="gamepad-setup-title">Геймпад — настройка</h2>
-    <p class="gamepad-setup-hint"><b>Телефон / планшет:</b> сопрягите контроллер по Bluetooth в настройках системы, откройте эту страницу в браузере и понажимайте кнопки на геймпаде — ниже должны меняться оси и D‑pad. <b>Компьютер:</b> USB или Bluetooth; этапы 1–8 — стик и D‑pad как стрелки; этап 9 — D‑pad/стик подсвечивают ячейку на экране, кнопка <b>A</b> выбирает цифру (или цифры с клавиатуры). Дополнительно можно открыть страницу с <b>?gamepaddebug=1</b> — панель в углу экрана.</p>
-    <pre id="gamepad-setup-pre">Подключите геймпад и нажмите любую кнопку…</pre>
-    <button type="button" id="gamepad-setup-done" onclick="closeGamepadSetup()">Готово</button>
+    <button type="button" id="gamepad-setup-close" onclick="closeGamepadSetup()" data-i18n-aria="ariaClose" aria-label="Закрыть">✕</button>
+    <h2 id="gamepad-setup-title" data-i18n="gamepadSetupTitle">Геймпад — настройка</h2>
+    <p class="gamepad-setup-hint" data-i18n-html="gamepadSetupHintHtml"><b>Телефон / планшет:</b> сопрягите контроллер по Bluetooth в настройках системы, откройте эту страницу в браузере и понажимайте кнопки на геймпаде — ниже должны меняться оси и D‑pad. <b>Компьютер:</b> USB или Bluetooth; этапы 1–8 — стик и D‑pad как стрелки; этап 9 — D‑pad/стик подсвечивают ячейку на экране, кнопка <b>A</b> выбирает цифру (или цифры с клавиатуры). Дополнительно можно открыть страницу с <b>?gamepaddebug=1</b> — панель в углу экрана.</p>
+    <pre id="gamepad-setup-pre" data-i18n="gamepadSetupWaiting">Подключите геймпад и нажмите любую кнопку…</pre>
+    <button type="button" id="gamepad-setup-done" onclick="closeGamepadSetup()" data-i18n="btnDone">Готово</button>
   </div>
 </div>
 
 <div id="help-modal" onclick="if(event.target===this)hideHelp()">
 <div id="help-box">
   <button id="help-close" onclick="hideHelp()">✕</button>
-  <div class="screen-title-bar">Колобок и его команда</div>
+  <div class="screen-title-bar" data-i18n="pageTitle">Колобок и его команда</div>
   <div id="help-stage9-only" style="display:none">
-    <h2 style="margin-top:0;">Этап 9 — правила</h2>
-    <p>На этом этапе сравниваются не команды, а только максимумы. Вы можете назначить колобку цифру уровня от 1 до 8, а дальше он живёт своей жизнью. Цель — колобок должен добраться до центра и не погибнуть.</p>
-    <p style="font-size:13px;color:#aaa;margin-top:0.85rem;line-height:1.55;"><b>Запись партии:</b> галочка «Писать партию» на экране перед «Начать игру»; в меню <b>☰</b> — «Сохранить запись (.json)». Чужой файл — кнопка «Открыть запись» на экране настроек. По умолчанию запись выключена.</p>
+    <h2 style="margin-top:0;" data-i18n="helpStage9Title">Этап 9 — правила</h2>
+    <p data-i18n="helpStage9Text1">На этом этапе сравниваются не команды, а только максимумы. Вы можете назначить колобку цифру уровня от 1 до 8, а дальше он живёт своей жизнью. Цель — колобок должен добраться до центра и не погибнуть.</p>
+    <p style="font-size:13px;color:#aaa;margin-top:0.85rem;line-height:1.55;" data-i18n-html="helpStage9Text2Html"><b>Запись партии:</b> галочка «Писать партию» на экране перед «Начать игру»; в меню <b>☰</b> — «Сохранить запись (.json)». Чужой файл — кнопка «Открыть запись» на экране настроек. По умолчанию запись выключена.</p>
   </div>
   <div id="help-full">
-  <h2 style="margin-top:0;">🎮 Правила</h2>
-  <h3>Цель</h3>
-  <p>Провести героя из левого верхнего угла в правый нижний (ФИНИШ), собрав всех персонажей в правильном порядке.</p>
-  <h3>Управление</h3>
-  <p><b>Этапы 1–8:</b> стрелки на клавиатуре, кнопки ↑↓←→ на экране, цифры <b>8·4·6·2</b> на NumPad и диагонали <b>7·9·1·3</b> там, где разрешено. <b>Геймпад:</b> на <b>телефоне или планшете</b> сопрягите контроллер по <b>Bluetooth</b> (или USB OTG, если поддерживается) и откройте игру в браузере — левый/правый <b>стик</b> и <b>D‑pad</b> дают те же ходы, что стрелки (понажимайте кнопки на геймпаде, если поле не реагирует). <b>На компьютере</b> подключите геймпад по USB или Bluetooth в системе — то же управление; для проверки осей и кнопок откройте страницу с параметром <b>?gamepaddebug=1</b> в адресе. <b>Этап 9:</b> цифры режима — с клавиатуры или сетка <b>1…9</b> и <b>0</b> на экране (телефон); на геймпаде <b>D‑pad</b> / стик двигают подсветку, кнопка <b>A</b> (нижняя лицевая) подтверждает выбор. <b>Enter</b> — сброс этапа. <b>Пробел</b> (ПК) — пауза герой и NPC.</p>
-  <h3>Запись партии и файл .json</h3>
-  <p>По умолчанию запись <b>выключена</b>. Чтобы сохранить партию: на экране <b>перед «Начать игру»</b> отметьте <b>«Писать партию»</b> (галочка запоминается в браузере), затем начните игру. Во время игры откройте меню <b>☰</b> и нажмите <b>«Сохранить запись для отправки (.json)»</b> — браузер скачает файл; его можно отправить в мессенджер или открыть на другом устройстве. На том же экране настроек кнопка <b>«Открыть запись (.json)»</b> включает просмотр: кнопки ◀ ▶ или стрелки ← → на клавиатуре (когда закрыты меню и эта справка). Запись в памяти пропадает после <b>обновления страницы</b> или полного «В начало» без предварительного сохранения файла.</p>
-  <h3>Этапы 7–8 — склейка краёв</h3>
-  <p>Стороны доски соединены как у тора: шаг <b>вверх</b> с верхнего ряда переносит на нижний, <b>вниз</b> с нижнего — на верхний; шаг <b>вправо</b> с правого столбца переносит к левому краю, <b>влево</b> с левого — к правому. Так же двигаются к-2, к-3, к-4, к-5 и к-6 (и к-7, но для неё и стены проходимы). Края поля на экране обозначены оранжевым пунктиром.</p>
-  <h3>Персонажи</h3>
-  <p>По умолчанию не больше трёх штук каждого вида (у к-4 — две пары); в игровом меню <b>«Дополнительно — число NPC»</b> задаёт пределы (1…12, пары к-4 до 8). Кнопка <b>«Применить на поле»</b> пересобирает текущий этап с этими числами; отдельной «Сохранить» нет — значения с ползунков запоминаются сами.</p>
+  <h2 style="margin-top:0;" data-i18n="helpFullTitle">🎮 Правила</h2>
+  <h3 data-i18n="helpGoalTitle">Цель</h3>
+  <p data-i18n="helpGoalText">Провести героя из левого верхнего угла в правый нижний (ФИНИШ), собрав всех персонажей в правильном порядке.</p>
+  <h3 data-i18n="helpControlsTitle">Управление</h3>
+  <p data-i18n-html="helpControlsHtml"><b>Этапы 1–8:</b> стрелки на клавиатуре, кнопки ↑↓←→ на экране, цифры <b>8·4·6·2</b> на NumPad и диагонали <b>7·9·1·3</b> там, где разрешено. <b>Геймпад:</b> на <b>телефоне или планшете</b> сопрягите контроллер по <b>Bluetooth</b> (или USB OTG, если поддерживается) и откройте игру в браузере — левый/правый <b>стик</b> и <b>D‑pad</b> дают те же ходы, что стрелки (понажимайте кнопки на геймпаде, если поле не реагирует). <b>На компьютере</b> подключите геймпад по USB или Bluetooth в системе — то же управление; для проверки осей и кнопок откройте страницу с параметром <b>?gamepaddebug=1</b> в адресе. <b>Этап 9:</b> цифры режима — с клавиатуры или сетка <b>1…9</b> и <b>0</b> на экране (телефон); на геймпаде <b>D‑pad</b> / стик двигают подсветку, кнопка <b>A</b> (нижняя лицевая) подтверждает выбор. <b>Enter</b> — сброс этапа. <b>Пробел</b> (ПК) — пауза герой и NPC.</p>
+  <h3 data-i18n="helpRecordTitle">Запись партии и файл .json</h3>
+  <p data-i18n-html="helpRecordHtml">По умолчанию запись <b>выключена</b>. Чтобы сохранить партию: на экране <b>перед «Начать игру»</b> отметьте <b>«Писать партию»</b> (галочка запоминается в браузере), затем начните игру. Во время игры откройте меню <b>☰</b> и нажмите <b>«Сохранить запись для отправки (.json)»</b> — браузер скачает файл; его можно отправить в мессенджер или открыть на другом устройстве. На том же экране настроек кнопка <b>«Открыть запись (.json)»</b> включает просмотр: кнопки ◀ ▶ или стрелки ← → на клавиатуре (когда закрыты меню и эта справка). Запись в памяти пропадает после <b>обновления страницы</b> или полного «В начало» без предварительного сохранения файла.</p>
+  <h3 data-i18n="helpTorusTitle">Этапы 7–8 — склейка краёв</h3>
+  <p data-i18n-html="helpTorusText">Стороны доски соединены как у тора: шаг <b>вверх</b> с верхнего ряда переносит на нижний, <b>вниз</b> с нижнего — на верхний; шаг <b>вправо</b> с правого столбца переносит к левому краю, <b>влево</b> с левого — к правому. Так же двигаются к-2, к-3, к-4, к-5 и к-6 (и к-7, но для неё и стены проходимы). Края поля на экране обозначены оранжевым пунктиром.</p>
+  <h3 data-i18n="helpCharactersTitle">Персонажи</h3>
+  <p data-i18n-html="helpCharactersIntroHtml">По умолчанию не больше трёх штук каждого вида (у к-4 — две пары); в игровом меню <b>«Дополнительно — число NPC»</b> задаёт пределы (1…12, пары к-4 до 8). Кнопка <b>«Применить на поле»</b> пересобирает текущий этап с этими числами; отдельной «Сохранить» нет — значения с ползунков запоминаются сами.</p>
   <ul>
-    <li><span class="badge" style="background:#eeedfe;color:#3C3489">к-1 фиолетовые</span> — сидят в закутке («углу») поля. <b>Не двигаются.</b></li>
-    <li><span class="badge" style="background:#fceaea;color:#791F1F">к-2 красные</span> — ходят <b>в два раза реже</b> остальных NPC (раз в два тика), закрашивают поле <b>своим</b> цветом, стараются не заходить на уже закрашенные свои клетки, если есть свободная незакрашенная, и <b>не входят на территорию чужих двоек</b>.</li>
-    <li><span class="badge" style="background:#eaf3de;color:#27500A">к-3 зелёные</span> — движутся по прямой, отскакивают от стен.</li>
-    <li><span class="badge" style="background:#e6f1fb;color:#0C447C">к-4 синие</span> — ходят парами по двум соседним рядам.</li>
-    <li><span class="badge" style="background:#faeeda;color:#633806">к-5 оранжевые</span> — прыгают сквозь стены, клетка приземления вспыхивает красным.</li>
-    <li><span class="badge" style="background:#f3e8ff;color:#4a1a6b">к-6 сиреневые</span> — этапы 7–8. Ходят, как король в шахматах (на одну клетку во все стороны, включая диагонали). Стараются уклониться от войны и поглотить младших. На этапе 7 сначала ходят все к-6, затем остальные NPC, затем снова к-6; на этапе 8 перед ними ходят к-7.</li>
-    <li><span class="badge" style="background:#ccfbf1;color:#0f766e">к-7 бирюзовые</span> — только этап 8. Ходят, как шахматный король, по полу и стенам; <b>предпочитают стенки</b> и <b>стараются не возвращаться</b> на уже пройденные клетки (если некуда — допускают повтор). См. вытягивание из стены в описании этапа 8.</li>
+    <li><span class="badge" style="background:#eeedfe;color:#3C3489" data-i18n="badgeK1">к-1 фиолетовые</span> — <span data-i18n-html="helpK1Html">сидят в закутке («углу») поля. <b>Не двигаются.</b></span></li>
+    <li><span class="badge" style="background:#fceaea;color:#791F1F" data-i18n="badgeK2">к-2 красные</span> — <span data-i18n-html="helpK2Html">ходят <b>в два раза реже</b> остальных NPC (раз в два тика), закрашивают поле <b>своим</b> цветом, стараются не заходить на уже закрашенные свои клетки, если есть свободная незакрашенная, и <b>не входят на территорию чужих двоек</b>.</span></li>
+    <li><span class="badge" style="background:#eaf3de;color:#27500A" data-i18n="badgeK3">к-3 зелёные</span> — <span data-i18n-html="helpK3Html">движутся по прямой, отскакивают от стен.</span></li>
+    <li><span class="badge" style="background:#e6f1fb;color:#0C447C" data-i18n="badgeK4">к-4 синие</span> — <span data-i18n-html="helpK4Html">ходят парами по двум соседним рядам.</span></li>
+    <li><span class="badge" style="background:#faeeda;color:#633806" data-i18n="badgeK5">к-5 оранжевые</span> — <span data-i18n-html="helpK5Html">прыгают сквозь стены, клетка приземления вспыхивает красным.</span></li>
+    <li><span class="badge" style="background:#f3e8ff;color:#4a1a6b" data-i18n="badgeK6">к-6 сиреневые</span> — <span data-i18n-html="helpK6Html">этапы 7–8. Ходят, как король в шахматах (на одну клетку во все стороны, включая диагонали). Стараются уклониться от войны и поглотить младших. На этапе 7 сначала ходят все к-6, затем остальные NPC, затем снова к-6; на этапе 8 перед ними ходят к-7.</span></li>
+    <li><span class="badge" style="background:#ccfbf1;color:#0f766e" data-i18n="badgeK7">к-7 бирюзовые</span> — <span data-i18n-html="helpK7Html">только этап 8. Ходят, как шахматный король, по полу и стенам; <b>предпочитают стенки</b> и <b>стараются не возвращаться</b> на уже пройденные клетки (если некуда — допускают повтор). См. вытягивание из стены в описании этапа 8.</span></li>
   </ul>
-  <h3>Числа на шариках</h3>
-  <p><b>Колобок</b> на поле без цифры на фигуре; в <b>верхней строке</b> — одна цифра текущего уровня. У остальных — «пенал» цифр на фишке; при встрече <b>герой ↔ фишка</b> учитываются только <b>максимумы</b> наборов. Если максимум фишки ровно на 1 больше максимума героя, герой <b>не гибнет</b>: с фишки снимается одна верхняя цифра пенала (как «минус один» по силе). При встрече <b>двух фишек</b> — все цифры пенала.</p>
-  <h3>Этап 9 — к‑1 и к‑2</h3>
-  <p>На поле одна <b>к‑1</b> и одна <b>к‑2</b>, FIN в центре. Сброс уровня героя: <b>0</b> или уровень этапа <b>9</b>. <b>1</b> — замереть как к‑1; <b>2</b> — ходить и закрашивать как к‑2 (см. таблицу ниже).</p>
-  <h3>Движение фишек и героя на этапе 9 (клавиши 1…8, 0 — сброс к уровню этапа)</h3>
-  <p><b>NPC</b> — как в тике игры; <b>герой</b> — на этапе 9 режим задаётся <b>цифрами 0…9</b> (клавиатура, сетка на телефоне, геймпад — см. выше); <b>на этапах 1–8</b> — шаги стрелками / 8·4·6·2 на NumPad; уровни <b>6</b> и <b>7</b> дают ещё диагонали NumPad 7·9·1·3.</p>
+  <h3 data-i18n="helpNumbersTitle">Числа на шариках</h3>
+  <p data-i18n-html="helpNumbersHtml"><b>Колобок</b> на поле без цифры на фигуре; в <b>верхней строке</b> — одна цифра текущего уровня. У остальных — «пенал» цифр на фишке; при встрече <b>герой ↔ фишка</b> учитываются только <b>максимумы</b> наборов. Если максимум фишки ровно на 1 больше максимума героя, герой <b>не гибнет</b>: с фишки снимается одна верхняя цифра пенала (как «минус один» по силе). При встрече <b>двух фишек</b> — все цифры пенала.</p>
+  <h3 data-i18n="helpStage9K1K2Title">Этап 9 — к‑1 и к‑2</h3>
+  <p data-i18n-html="helpStage9K1K2Html">На поле одна <b>к‑1</b> и одна <b>к‑2</b>, FIN в центре. Сброс уровня героя: <b>0</b> или уровень этапа <b>9</b>. <b>1</b> — замереть как к‑1; <b>2</b> — ходить и закрашивать как к‑2 (см. таблицу ниже).</p>
+  <h3 data-i18n="helpStage9MovementTitle">Движение фишек и героя на этапе 9 (клавиши 1…8, 0 — сброс к уровню этапа)</h3>
+  <p data-i18n-html="helpStage9MovementIntroHtml"><b>NPC</b> — как в тике игры; <b>герой</b> — на этапе 9 режим задаётся <b>цифрами 0…9</b> (клавиатура, сетка на телефоне, геймпад — см. выше); <b>на этапах 1–8</b> — шаги стрелками / 8·4·6·2 на NumPad; уровни <b>6</b> и <b>7</b> дают ещё диагонали NumPad 7·9·1·3.</p>
   <ul style="margin-top:0.4rem;padding-left:1.2rem;">
-    <li><b>к‑1</b> — не ходят, сидят в углу/закутке. <b>Герой «1»</b> на этапе&nbsp;9: <b>не ходит</b> — остаётся там, где перешёл в режим «1» (как неподвижная к‑1).</li>
-    <li><b>к‑2</b> — в два раза медленнее остальных, закрашивают клетки своим цветом, не на чужую раскраску, по возможности не на свою уже закрашенную. <b>Герой «2»</b> на этапе&nbsp;9 — то же: <b>каждый второй</b> ваш ортогональный ход срабатывает, закраска как у первой к‑2 (красный оттенок), те же ограничения по клеткам.</li>
-    <li><b>к‑3</b> — по прямой до отскока от стены. <b>Герой «3»:</b> только ортогонально, без инерции отскока (каждый ход вы задаёте направление).</li>
-    <li><b>к‑4</b> — две связанные фишки сдвигаются вдоль коридора. <b>Герой «4»:</b> один на поле — только ортогональные шаги, не «пара».</li>
-    <li><b>к‑5</b> — прыжок по лучу до ближайшего пола через стены. <b>Герой «5»:</b> ортогонально по одной клетке, без прыжков через стены.</li>
-    <li><b>к‑6</b> — король, 8 направлений; на 7–8 ещё тор. <b>Герой «6»:</b> на этапе 9 плоский лист — 8 направлений (включая диагонали), без склейки рёбер.</li>
-    <li><b>к‑7</b> — король по полу и стенам, уклон к стенкам. <b>Герой «7»:</b> 8 направлений по <b>полу</b> только; по стенам не ходит (вытягивание к‑7 из стены — как на этапе 8, не реализовано как ход по стене).</li>
+    <li data-i18n-html="helpS9K1Html"><b>к‑1</b> — не ходят, сидят в углу/закутке. <b>Герой «1»</b> на этапе&nbsp;9: <b>не ходит</b> — остаётся там, где перешёл в режим «1» (как неподвижная к‑1).</li>
+    <li data-i18n-html="helpS9K2Html"><b>к‑2</b> — в два раза медленнее остальных, закрашивают клетки своим цветом, не на чужую раскраску, по возможности не на свою уже закрашенную. <b>Герой «2»</b> на этапе&nbsp;9 — то же: <b>каждый второй</b> ваш ортогональный ход срабатывает, закраска как у первой к‑2 (красный оттенок), те же ограничения по клеткам.</li>
+    <li data-i18n-html="helpS9K3Html"><b>к‑3</b> — по прямой до отскока от стены. <b>Герой «3»:</b> только ортогонально, без инерции отскока (каждый ход вы задаёте направление).</li>
+    <li data-i18n-html="helpS9K4Html"><b>к‑4</b> — две связанные фишки сдвигаются вдоль коридора. <b>Герой «4»:</b> один на поле — только ортогональные шаги, не «пара».</li>
+    <li data-i18n-html="helpS9K5Html"><b>к‑5</b> — прыжок по лучу до ближайшего пола через стены. <b>Герой «5»:</b> ортогонально по одной клетке, без прыжков через стены.</li>
+    <li data-i18n-html="helpS9K6Html"><b>к‑6</b> — король, 8 направлений; на 7–8 ещё тор. <b>Герой «6»:</b> на этапе 9 плоский лист — 8 направлений (включая диагонали), без склейки рёбер.</li>
+    <li data-i18n-html="helpS9K7Html"><b>к‑7</b> — король по полу и стенам, уклон к стенкам. <b>Герой «7»:</b> 8 направлений по <b>полу</b> только; по стенам не ходит (вытягивание к‑7 из стены — как на этапе 8, не реализовано как ход по стене).</li>
   </ul>
-  <h3>Кооптация (поглощение)</h3>
-  <p>При встрече: <b>старший</b> (с бо́льшим максимумом набора) пытается кооптировать младшего. Кооптация возможна если в наборах есть хотя бы одна пара <b>соседних цифр</b> (разница = 1) — тогда наборы сливаются (две фишки) или герой поглощает нижнюю фишку. Если младший — <b>герой</b>, а старший — NPC, герой выживает: с NPC снимается <b>максимум набора</b> (пенал −1). Если соседних нет — <b>старший погибает</b>. Равные максимумы → проходят сквозь.</p>
-  <h3>Порядок сбора на этапах</h3>
+  <h3 data-i18n="helpCooptTitle">Кооптация (поглощение)</h3>
+  <p data-i18n-html="helpCooptHtml">При встрече: <b>старший</b> (с бо́льшим максимумом набора) пытается кооптировать младшего. Кооптация возможна если в наборах есть хотя бы одна пара <b>соседних цифр</b> (разница = 1) — тогда наборы сливаются (две фишки) или герой поглощает нижнюю фишку. Если младший — <b>герой</b>, а старший — NPC, герой выживает: с NPC снимается <b>максимум набора</b> (пенал −1). Если соседних нет — <b>старший погибает</b>. Равные максимумы → проходят сквозь.</p>
+  <h3 data-i18n="helpOrderTitle">Порядок сбора на этапах</h3>
   <ul>
-    <li>Этап 2: к-1</li>
-    <li>Этап 3: к-2 → к-1</li>
-    <li>Этап 4: к-3 → к-2 → к-1</li>
-    <li>Этап 5: к-4 → к-3 → к-2 → к-1</li>
-    <li>Этап 6: к-5 → к-4 → к-3 → к-2 → к-1 → этап 7</li>
-    <li>Этап 7: к-6 → к-5 → … → к-1 → этап 8 (склейка краёв — см. выше).</li>
-    <li>Этап 8: к-7 → к-6 → … → к-1 → ФИНИШ. Герой уровня 8. <b>к-7</b> ходит по полю и стенам, как король, с уклоном в стенки и без повторных клеток, пока есть куда. Если к-7 стоит в стене, а герой на соседней по стороне <b>поле</b> (не стена), кооптация срабатывает — герой «вытягивает» его из стены (как при встрече в одной клетке).</li>
+    <li data-i18n="helpOrderStage2">Этап 2: к-1</li>
+    <li data-i18n="helpOrderStage3">Этап 3: к-2 → к-1</li>
+    <li data-i18n="helpOrderStage4">Этап 4: к-3 → к-2 → к-1</li>
+    <li data-i18n="helpOrderStage5">Этап 5: к-4 → к-3 → к-2 → к-1</li>
+    <li data-i18n="helpOrderStage6">Этап 6: к-5 → к-4 → к-3 → к-2 → к-1 → этап 7</li>
+    <li data-i18n="helpOrderStage7">Этап 7: к-6 → к-5 → … → к-1 → этап 8 (склейка краёв — см. выше).</li>
+    <li data-i18n-html="helpOrderStage8Html">Этап 8: к-7 → к-6 → … → к-1 → ФИНИШ. Герой уровня 8. <b>к-7</b> ходит по полю и стенам, как король, с уклоном в стенки и без повторных клеток, пока есть куда. Если к-7 стоит в стене, а герой на соседней по стороне <b>поле</b> (не стена), кооптация срабатывает — герой «вытягивает» его из стены (как при встрече в одной клетке).</li>
   </ul>
-  <p style="font-size:12px;color:#888;margin-top:0.5rem;">У к-7 на этапе 8 действуют те же ограничения числа, что и у к-5/к-6 (не более трёх).</p>
+  <p style="font-size:12px;color:#888;margin-top:0.5rem;" data-i18n="helpK7LimitNote">У к-7 на этапе 8 действуют те же ограничения числа, что и у к-5/к-6 (не более трёх).</p>
   </div>
 </div>
 </div>
@@ -463,24 +491,27 @@ canvas { display: block; }
 <div id="extras-modal" onclick="if(event.target===this)hideExtras()">
   <div id="extras-box" onclick="event.stopPropagation()">
     <button type="button" id="extras-close" onclick="hideExtras()">✕</button>
-    <div class="screen-title-bar" style="margin:-1.25rem -1.5rem 0.75rem;padding-top:calc(8px + env(safe-area-inset-top, 0px));">Колобок и его команда</div>
-    <h2>Число персонажей</h2>
-    <p class="extras-hint">Максимум каждого вида на этапах, где они есть. У к-4 — число <b>пар</b>. Ползунки сразу запоминаются в браузере. На экране первого запуска после настройки нажмите <b>«Начать игру»</b>. Во время игры кнопка <b>«Применить на поле»</b> пересобирает текущий этап с новыми числами.</p>
-    <div class="extras-row row"><label>к-1</label><input type="range" id="extras-n1" min="1" max="12" step="1"><span id="extras-out-n1" class="val" style="min-width:28px">3</span></div>
-    <div class="extras-row row"><label>к-2</label><input type="range" id="extras-n2" min="1" max="12" step="1"><span id="extras-out-n2" class="val" style="min-width:28px">3</span></div>
-    <div class="extras-row row"><label>к-3</label><input type="range" id="extras-n3" min="1" max="12" step="1"><span id="extras-out-n3" class="val" style="min-width:28px">3</span></div>
-    <div class="extras-row row"><label>к-4 пары</label><input type="range" id="extras-p4" min="1" max="8" step="1"><span id="extras-out-p4" class="val" style="min-width:28px">2</span></div>
-    <div class="extras-row row"><label>к-5</label><input type="range" id="extras-n5" min="1" max="12" step="1"><span id="extras-out-n5" class="val" style="min-width:28px">3</span></div>
-    <div class="extras-row row"><label>к-6</label><input type="range" id="extras-n6" min="1" max="12" step="1"><span id="extras-out-n6" class="val" style="min-width:28px">3</span></div>
-    <div class="extras-row row"><label>к-7</label><input type="range" id="extras-n7" min="1" max="12" step="1"><span id="extras-out-n7" class="val" style="min-width:28px">3</span></div>
-    <button type="button" id="extras-apply" onclick="applyNpcCountsToBoard()">Применить на поле</button>
-    <button type="button" id="extras-reset" onclick="resetNpcCountsDefaults()">Вернуть значения по умолчанию (3 / пары 2)</button>
+    <div class="screen-title-bar" style="margin:-1.25rem -1.5rem 0.75rem;padding-top:calc(8px + env(safe-area-inset-top, 0px));" data-i18n="pageTitle">Колобок и его команда</div>
+    <h2 data-i18n="extrasTitle">Число персонажей</h2>
+    <p class="extras-hint" data-i18n-html="extrasHintHtml">Максимум каждого вида на этапах, где они есть. У к-4 — число <b>пар</b>. Ползунки сразу запоминаются в браузере. На экране первого запуска после настройки нажмите <b>«Начать игру»</b>. Во время игры кнопка <b>«Применить на поле»</b> пересобирает текущий этап с новыми числами.</p>
+    <div class="extras-row row"><label data-i18n="extrasLabelK1">к-1</label><input type="range" id="extras-n1" min="1" max="12" step="1"><span id="extras-out-n1" class="val" style="min-width:28px">3</span></div>
+    <div class="extras-row row"><label data-i18n="extrasLabelK2">к-2</label><input type="range" id="extras-n2" min="1" max="12" step="1"><span id="extras-out-n2" class="val" style="min-width:28px">3</span></div>
+    <div class="extras-row row"><label data-i18n="extrasLabelK3">к-3</label><input type="range" id="extras-n3" min="1" max="12" step="1"><span id="extras-out-n3" class="val" style="min-width:28px">3</span></div>
+    <div class="extras-row row"><label data-i18n="extrasLabelK4Pairs">к-4 пары</label><input type="range" id="extras-p4" min="1" max="8" step="1"><span id="extras-out-p4" class="val" style="min-width:28px">2</span></div>
+    <div class="extras-row row"><label data-i18n="extrasLabelK5">к-5</label><input type="range" id="extras-n5" min="1" max="12" step="1"><span id="extras-out-n5" class="val" style="min-width:28px">3</span></div>
+    <div class="extras-row row"><label data-i18n="extrasLabelK6">к-6</label><input type="range" id="extras-n6" min="1" max="12" step="1"><span id="extras-out-n6" class="val" style="min-width:28px">3</span></div>
+    <div class="extras-row row"><label data-i18n="extrasLabelK7">к-7</label><input type="range" id="extras-n7" min="1" max="12" step="1"><span id="extras-out-n7" class="val" style="min-width:28px">3</span></div>
+    <button type="button" id="extras-apply" onclick="applyNpcCountsToBoard()" data-i18n="btnApplyBoard">Применить на поле</button>
+    <button type="button" id="extras-reset" onclick="resetNpcCountsDefaults()" data-i18n="btnResetDefaults">Вернуть значения по умолчанию (3 / пары 2)</button>
   </div>
 </div>
 
+<script src="kolobok_2026_i18n.js"></script>
 <script>
+const KI18N=window.kolobokI18n;
+function t(key,vars){ return KI18N.t(key,vars); }
 let N=15, wallPct=14, grid=[], won=false, stage=1, paused=false, startStage=1;
-let playerName='Игрок';
+let playerName=t('defaultPlayerName');
 /** Ходы героя по этапам 1–8 (индекс 0 = этап 1) */
 let movesPerStage=[0,0,0,0,0,0,0,0];
 /** Этап 9: ходы героя (включая повторы после гибели). */
@@ -604,7 +635,7 @@ function applyNpcCountsToBoard(){
   if(!gameStarted||gel('game').style.display==='none') return;
   clrT();
   const sb=gel('stop-btn');
-  if(sb&&sb!==_stub){ sb.textContent='⏸ Стоп'; sb.classList.remove('active'); }
+  if(sb&&sb!==_stub){ sb.textContent=t('btnStop'); sb.classList.remove('active'); }
   if(stage>=1&&stage<=8) movesPerStage[stage-1]=0;
   paused=false;
   won=false;
@@ -688,7 +719,7 @@ function initCampaignSession(){
   campaignHistory=[];
   const n0=parseInt(gel('n-slider').value)||15;
   const w0=parseInt(gel('wall-slider').value)||14;
-  campaignHistory.push('Старт кампании: этап '+startStage+' (поле '+n0+'×'+n0+', стены '+w0+'%). Войти можно не с 1-го этапа.');
+  campaignHistory.push(t('campaignStart',{stage:startStage,n:n0,w:w0}));
 }
 
 function hideVictoryOverlay(){
@@ -700,7 +731,7 @@ function hideVictoryOverlay(){
 }
 
 function showFinalVictoryScreen(skipHistoryPush){
-  if(!skipHistoryPush) campaignHistory.push('Финиш этапа 9 — маршрут завершён.');
+  if(!skipHistoryPush) campaignHistory.push(t('campaignFinishStage9'));
   const ov=gel('victory-overlay');
   if(!ov||ov===_stub) return;
   hideVictoryOverlay();
@@ -710,27 +741,27 @@ function showFinalVictoryScreen(skipHistoryPush){
   for(let i=0;i<8;i++){
     const st=i+1;
     if(st<startStage) continue;
-    stageLines.push('этап '+st+': '+movesPerStage[i]);
+    stageLines.push(t('stageLineFmt',{n:st,moves:movesPerStage[i]}));
   }
   const box=document.createElement('div');
   box.id='victory-box';
   const h2=document.createElement('h2');
-  h2.textContent='Вы дошли до конца маршрута';
+  h2.textContent=t('victoryTitle');
   box.appendChild(h2);
   const lead=document.createElement('p');
   lead.className='vic-lead';
-  lead.textContent='Краткая история этой кампании и ходы. Игрок: '+((gel('player-name').value||'').trim()||'Игрок')+'.';
+  lead.textContent=t('victoryLead',{name:(gel('player-name').value||'').trim()||t('defaultPlayerName')});
   box.appendChild(lead);
   const stats=document.createElement('div');
   stats.className='vic-stats';
-  stats.innerHTML='<div><strong>Всего ходов героя</strong> (включая после гибелей и повторы этапов): <strong>'+campaignMovesTotal+'</strong></div>'
-    +'<div style="margin-top:6px"><strong>Ходы на этапе 9</strong> (все попытки): <strong>'+movesStage9+'</strong></div>'
-    +'<div style="margin-top:8px"><strong>По этапам 1–8</strong> <em>(после гибели на этапе счётчик этого этапа обнулялся)</em>: '+(
+  stats.innerHTML='<div><strong>'+t('statTotalMoves')+'</strong> '+t('statTotalMovesNote')+': <strong>'+campaignMovesTotal+'</strong></div>'
+    +'<div style="margin-top:6px"><strong>'+t('statStage9Moves')+'</strong> '+t('statStage9MovesNote')+': <strong>'+movesStage9+'</strong></div>'
+    +'<div style="margin-top:8px"><strong>'+t('statByStages')+'</strong> <em>'+t('statByStagesNote')+'</em>: '+(
       stageLines.length?stageLines.join(' · '):'—'
     )+'</div>';
   box.appendChild(stats);
   const h3=document.createElement('h3');
-  h3.textContent='Журнал';
+  h3.textContent=t('victoryLogTitle');
   box.appendChild(h3);
   const ul=document.createElement('ul');
   ul.id='victory-log';
@@ -745,11 +776,11 @@ function showFinalVictoryScreen(skipHistoryPush){
   const aHome=document.createElement('a');
   aHome.className='vic-btn-home';
   aHome.href='index.html';
-  aHome.textContent='Ко всем играм';
+  aHome.textContent=t('victoryHome');
   const btnSetup=document.createElement('button');
   btnSetup.type='button';
   btnSetup.className='vic-btn-setup';
-  btnSetup.textContent='В меню этой игры';
+  btnSetup.textContent=t('victorySetup');
   btnSetup.onclick=()=>{ goToSetup(); };
   actions.appendChild(aHome);
   actions.appendChild(btnSetup);
@@ -758,7 +789,7 @@ function showFinalVictoryScreen(skipHistoryPush){
 }
 
 function startGame(){
-  playerName=(gel('player-name').value||'').trim()||'Игрок';
+  playerName=(gel('player-name').value||'').trim()||t('defaultPlayerName');
   movesPerStage=[0,0,0,0,0,0,0,0];
   N=parseInt(gel('n-slider').value);
   wallPct=parseInt(gel('wall-slider').value);
@@ -918,7 +949,7 @@ function updateReplayMenuButtons(){
 function stopReplayAuto(){
   if(replayAutoTimer){ clearInterval(replayAutoTimer); replayAutoTimer=null; }
   const b=gel('replay-auto-btn');
-  if(b&&b!==_stub) b.textContent='▶ Авто';
+  if(b&&b!==_stub) b.textContent=t('btnAutoPlay');
 }
 function updateReplayToolbar(){
   const tb=gel('replay-toolbar');
@@ -935,7 +966,7 @@ function replayApplyUiAfterFrame(){
   gel('stage-num').textContent=String(stage);
   showCounterLinesForCurrentStage();
   const sb=gel('stop-btn');
-  if(sb&&sb!==_stub){ sb.textContent='⏸ Стоп'; sb.classList.remove('active'); }
+  if(sb&&sb!==_stub){ sb.textContent=t('btnStop'); sb.classList.remove('active'); }
   refreshCounters();
   syncCtrlMode();
   updateS9PadDomHighlight();
@@ -966,7 +997,7 @@ function toggleReplayAuto(btn){
     if(replayIndex>=replayFrames.length-1){ stopReplayAuto(); return; }
     replaySeek(1);
   }, 380);
-  if(btn) btn.textContent='⏸ Авто';
+  if(btn) btn.textContent=t('btnAutoStop');
 }
 function exitReplayModeCore(){
   stopReplayAuto();
@@ -999,7 +1030,7 @@ async function exportReplayRecording(){
     app:'kolobok_2026',
     savedAt:new Date().toISOString(),
     meta:{
-      playerName:(gel('player-name').value||'').trim()||'Игрок',
+      playerName:(gel('player-name').value||'').trim()||t('defaultPlayerName'),
       startStage:replayMeta.startStage,
       N:replayMeta.N,
       wallPct:replayMeta.wallPct,
@@ -1013,7 +1044,7 @@ async function exportReplayRecording(){
   if(navigator.share&&navigator.canShare){
     try{
       if(navigator.canShare({files:[file]})){
-        await navigator.share({files:[file], title:'Запись — Колобок и его команда'});
+        await navigator.share({files:[file], title:t('shareTitle')});
         return;
       }
     }catch(e){}
@@ -1024,8 +1055,8 @@ async function exportReplayRecording(){
   URL.revokeObjectURL(url);
 }
 function startReplayFromJson(data){
-  if(!data||data.v!==1||data.app!=='kolobok_2026') throw new Error('Нужен файл записи этой игры (kolobok_2026).');
-  if(!Array.isArray(data.frames)||!data.frames.length) throw new Error('В файле нет кадров.');
+  if(!data||data.v!==1||data.app!=='kolobok_2026') throw new Error(t('errorNeedReplayFile'));
+  if(!Array.isArray(data.frames)||!data.frames.length) throw new Error(t('errorNoFrames'));
   exitReplayModeCore();
   hideVictoryOverlay();
   closeMenu();
@@ -1524,9 +1555,9 @@ function checkMeetings(mover){
 }
 
 function handleHeroDeath(info){
-  let deathLine='Погиб: этап '+stage;
+  let deathLine=t('deathLine',{stage:stage});
   if(info&&info.seniorSets&&info.juniorSets)
-    deathLine+=' — старший ['+info.seniorSets.join(' ')+'] vs младший ['+info.juniorSets.join(' ')+']';
+    deathLine+=t('deathLineDetail',{senior:info.seniorSets.join(' '),junior:info.juniorSets.join(' ')});
   campaignHistory.push(deathLine);
   maybeRecordSnapshot('death');
   clrT(); // stop tick and animation timers
@@ -1539,7 +1570,7 @@ function handleHeroDeath(info){
   ctx.fillStyle='rgba(255,255,255,0.92)';
   ctx.font=`bold ${0|CELL*0.6}px system-ui,sans-serif`;
   ctx.textAlign='center'; ctx.textBaseline='middle';
-  ctx.fillText('ГЕРОЙ ПОГИБ', cv.width/2, cv.height/2-CELL*0.5);
+  ctx.fillText(t('heroDiedCanvas'), cv.width/2, cv.height/2-CELL*0.5);
   ctx.font=`${0|CELL*0.38}px system-ui,sans-serif`;
   ctx.fillStyle='rgba(255,255,255,0.75)';
   if(info){
@@ -1547,7 +1578,7 @@ function handleHeroDeath(info){
   }
   ctx.font=`${0|CELL*0.32}px system-ui,sans-serif`;
   ctx.fillStyle='rgba(255,255,255,0.6)';
-  ctx.fillText('нажми любую клавишу', cv.width/2, cv.height/2+CELL*1.0);
+  ctx.fillText(t('pressAnyKeyCanvas'), cv.width/2, cv.height/2+CELL*1.0);
   setMsg('');
 
   // Wait for any key to restart stage — minimum 1 second
@@ -1622,7 +1653,7 @@ function drawPanels(){
     const pc=PANEL_COLORS[chip<=8?chip:8]||PANEL_COLORS[1];
     const fs=12;
     hp.style.cssText='display:inline-flex;align-items:center;min-height:22px;padding:0 6px;border-radius:4px;font-size:'+fs+'px;font-weight:900;border:1.5px solid '+pc.border+';background:'+pc.bg+';color:'+pc.text+';letter-spacing:0.06em;white-space:nowrap;max-width:min(92vw,520px);overflow-x:auto;';
-    if(stage===9) hp.textContent='Уровень\u00A0'+hLv;
+    if(stage===9) hp.textContent=t('levelLabel',{n:hLv});
     else hp.textContent=penaltyUIFullText(hero);
   }
 
@@ -1632,7 +1663,7 @@ function drawPanels(){
     bar.innerHTML='';
     const lab=document.createElement('span');
     lab.style.cssText='font-size:10px;color:#888;font-weight:600;flex-shrink:0;margin-right:4px;align-self:center;';
-    lab.textContent='Живы:';
+    lab.textContent=t('aliveLabel');
     bar.appendChild(lab);
     const kinds=aliveNpcKindDigits();
     if(!kinds.length){
@@ -1753,8 +1784,8 @@ function loadStage(){
     showL('line6','c5-cnt','c5-tot',0,M5.length);
     showL('line7','c6-cnt','c6-tot',0,M6.length);
     showL('line8','c7-cnt','c7-tot',0,M7.length);
-    if(!ok9) setMsg('Этап 9: не удалось разместить набор фишек. Нажмите «Заново».');
-    else setMsg('Этап 9: к‑1…к‑7. FIN в центре. к‑7 ходит по полу и стенам, тянет к камням стены; цифры — режим; встреча на клетке или соседней. 0 — сброс.');
+    if(!ok9) setMsg(t('msgStage9PlacementFailed'));
+    else setMsg(t('msgStage9Info'));
   }
   if(stage===9){
     heroMoved=true;
@@ -2730,12 +2761,12 @@ function scheduleNextStage(completedStage,nextStage){
     try{
       const idx=completedStage-1;
       const mvc=(idx>=0&&idx<8)?movesPerStage[idx]:0;
-      campaignHistory.push('Этап '+completedStage+' завершён (ходов на этапе: '+mvc+'). Переход на этап '+nextStage+'.');
+      campaignHistory.push(t('stageCompletedTransition',{completed:completedStage,moves:mvc,next:nextStage}));
       stage=nextStage;
       loadStage();
     }catch(err){
       console.error('kolobok: переход на этап '+nextStage, err);
-      setMsg('Ошибка при переходе на этап '+nextStage+'. Обновите страницу.', true);
+      setMsg(t('errorStageTransition',{n:nextStage}), true);
     }
   }, STAGE_SALUTE_MS);
 }
@@ -3215,23 +3246,23 @@ function renderGamepadDebugHud(gp,dThis){
   const pre=gel('gamepad-debug-pre');
   if(!pre||pre===_stub) return;
   const lines=[];
-  lines.push('gamepaddebug=1 · Колобок и его команда');
-  lines.push('Этапы 1–8: стик / D-pad; этап 9 — сетка на экране + D-pad/стик и A, либо цифры на клавиатуре.');
+  lines.push(t('gpDebugTitle'));
+  lines.push(t('gpDebugStagesInfo'));
   if(typeof navigator.getGamepads!=='function'){
-    lines.push('navigator.getGamepads недоступен.');
+    lines.push(t('gpApiUnavailable'));
     pre.textContent=lines.join('\n'); return;
   }
   if(!gp){
-    lines.push('Геймпад не найден.');
+    lines.push(t('gpNotFound'));
     pre.textContent=lines.join('\n'); return;
   }
   lines.push('id: '+(gp.id||'—'));
   lines.push('index='+gp.index+' mapping='+(gp.mapping||'—'));
-  lines.push('оси: '+(gp.axes||[]).map((v,i)=>i+'='+(typeof v==='number'?v.toFixed(2):String(v))).join(' '));
+  lines.push(t('gpAxesLower',{v:(gp.axes||[]).map((v,i)=>i+'='+(typeof v==='number'?v.toFixed(2):String(v))).join(' ')}));
   if(gp.buttons&&gp.buttons.length>=16)
-    lines.push('dpad 12–15: '+[12,13,14,15].map(i=>(gp.buttons[i]?.pressed?'1':'0')).join(' '));
-  lines.push('ход: '+(dThis?dThis[0]+','+dThis[1]:'—'));
-  lines.push('движение: '+(gamepadMovementAllowed()?'да':'нет'));
+    lines.push(t('gpDpadShort',{v:[12,13,14,15].map(i=>(gp.buttons[i]?.pressed?'1':'0')).join(' ')}));
+  lines.push(t('gpDirLabel',{v:dThis?dThis[0]+','+dThis[1]:'—'}));
+  lines.push(t('gpMoveLabel',{v:gamepadMovementAllowed()?t('yes'):t('no')}));
   pre.textContent=lines.join('\n');
 }
 function renderGamepadSetupPanel(gp,dThis){
@@ -3239,24 +3270,24 @@ function renderGamepadSetupPanel(gp,dThis){
   const pre=gel('gamepad-setup-pre');
   if(!pre||pre===_stub) return;
   const lines=[];
-  lines.push('— Сигнал с геймпада (обновляется постоянно) —');
+  lines.push(t('gpSignalHeader'));
   if(typeof navigator.getGamepads!=='function'){
-    lines.push('Браузер не отдаёт Gamepad API (getGamepads).');
+    lines.push(t('gpBrowserNoApi'));
     pre.textContent=lines.join('\n'); return;
   }
   if(!gp){
-    lines.push('Состояние: контроллер не виден.');
-    lines.push('Включите геймпад, сопрягите по Bluetooth или USB, затем нажмите несколько кнопок.');
+    lines.push(t('gpStateNotVisible'));
+    lines.push(t('gpEnableHint'));
     pre.textContent=lines.join('\n'); return;
   }
-  lines.push('Состояние: OK');
-  lines.push('Устройство: '+(gp.id||'—'));
+  lines.push(t('gpStateOk'));
+  lines.push(t('gpDevice',{id:gp.id||'—'}));
   lines.push('index='+gp.index+' · mapping='+(gp.mapping||'—'));
-  lines.push('Оси: '+(gp.axes||[]).map((v,i)=>i+'='+(typeof v==='number'?v.toFixed(2):String(v))).join(' '));
+  lines.push(t('gpAxes',{v:(gp.axes||[]).map((v,i)=>i+'='+(typeof v==='number'?v.toFixed(2):String(v))).join(' ')}));
   if(gp.buttons&&gp.buttons.length>=16)
-    lines.push('D-pad (хват 12–15): '+[12,13,14,15].map(i=>(gp.buttons[i]?.pressed?'ON ':'· ')).join(''));
-  lines.push('Направление как в игре: '+(dThis&&!(dThis[0]===0&&dThis[1]===0)?dThis[0]+','+dThis[1]:'—'));
-  lines.push('Ходы на поле сейчас: '+(stage===9?'этап 9 — сетка цифр (A)':(gamepadMovementAllowed()?'да (идёт игра, меню закрыто)':'нет (настройка / меню / пауза…)')));
+    lines.push(t('gpDpad',{v:[12,13,14,15].map(i=>(gp.buttons[i]?.pressed?'ON ':'· ')).join('')}));
+  lines.push(t('gpDirectionInGame',{v:dThis&&!(dThis[0]===0&&dThis[1]===0)?dThis[0]+','+dThis[1]:'—'}));
+  lines.push(t('gpMovesNow',{v:stage===9?t('gpStage9Grid'):(gamepadMovementAllowed()?t('gpYesGameMenuClosed'):t('gpNoSetupMenuPause'))}));
   pre.textContent=lines.join('\n');
 }
 function gamepadStage9NavAllowed(){
@@ -3306,7 +3337,7 @@ function pollGamepadStage9(gp){
   if(GAMEPAD_DEBUG){
     const pre=gel('gamepad-debug-pre');
     if(pre&&pre!==_stub){
-      const lines=['gamepaddebug=1 · этап 9','фокус: '+s9IxToDigit(s9PadFocusIx)+' (ячейка '+s9PadFocusIx+')','A (кн. 0): выбрать цифру'];
+      const lines=[t('gpFocusLine'),t('gpFocusLabel',{d:s9IxToDigit(s9PadFocusIx),ix:s9PadFocusIx}),t('gpAPress')];
       pre.textContent=lines.join('\n');
     }
   }
@@ -3328,7 +3359,7 @@ function pollGamepadHero(){
       gamepadS9PrevA=false;
       if(GAMEPAD_DEBUG){
         const pre=gel('gamepad-debug-pre');
-        if(pre&&pre!==_stub) pre.textContent='gamepaddebug=1 · этап 9\nгеймпад не найден';
+        if(pre&&pre!==_stub) pre.textContent=t('gpNoGamepadFound2');
       }
       if(gamepadSetupModalIsOpen()) renderGamepadSetupPanel(null,null);
       return;
@@ -3380,7 +3411,7 @@ function checkWin(){
     if(!hero.alive) return;
     won=true;
     clrT();
-    setMsg('Вы дошли до конца маршрута');
+    setMsg(t('victoryTitle'));
     refreshCounters();
     draw();
     launchStageFireworks(9);
@@ -3393,31 +3424,31 @@ function checkWin(){
   const a3=M3.filter(m=>!m.collected).length,a4=P4.reduce((s,p)=>s+(p.a.collected?0:1)+(p.b.collected?0:1),0);
   const a5=M5.filter(m=>!m.collected).length,a6=M6.filter(m=>!m.collected).length;
   const a7=stage>=8?M7.filter(m=>!m.collected).length:0;
-  if(stage===1){won=true;setMsg('Этап 1 пройден!');scheduleNextStage(1,2);if(replayRecording && !replayMode) maybeRecordSnapshot('win');}
-  else if(stage===2){if(a1>0) return; won=true;setMsg('Этап 2 пройден!');scheduleNextStage(2,3);if(replayRecording && !replayMode) maybeRecordSnapshot('win');}
+  if(stage===1){won=true;setMsg(t('stagePassed',{n:1}));scheduleNextStage(1,2);if(replayRecording && !replayMode) maybeRecordSnapshot('win');}
+  else if(stage===2){if(a1>0) return; won=true;setMsg(t('stagePassed',{n:2}));scheduleNextStage(2,3);if(replayRecording && !replayMode) maybeRecordSnapshot('win');}
   else if(stage===3){
     if(a2>0||a1>0) return;
-    won=true;setMsg('Этап 3 пройден!');scheduleNextStage(3,4);if(replayRecording && !replayMode) maybeRecordSnapshot('win');
+    won=true;setMsg(t('stagePassed',{n:3}));scheduleNextStage(3,4);if(replayRecording && !replayMode) maybeRecordSnapshot('win');
   }
   else if(stage===4){
     if(a3>0||a2>0||a1>0) return;
-    won=true;setMsg('Этап 4 пройден!');scheduleNextStage(4,5);if(replayRecording && !replayMode) maybeRecordSnapshot('win');
+    won=true;setMsg(t('stagePassed',{n:4}));scheduleNextStage(4,5);if(replayRecording && !replayMode) maybeRecordSnapshot('win');
   }
   else if(stage===5){
     if(a4>0||a3>0||a2>0||a1>0) return;
-    won=true;setMsg('Этап 5 пройден!');scheduleNextStage(5,6);if(replayRecording && !replayMode) maybeRecordSnapshot('win');
+    won=true;setMsg(t('stagePassed',{n:5}));scheduleNextStage(5,6);if(replayRecording && !replayMode) maybeRecordSnapshot('win');
   }
   else if(stage===6){
     if(a5>0||a4>0||a3>0||a2>0||a1>0) return;
-    won=true;setMsg('Этап 6 пройден!');scheduleNextStage(6,7);if(replayRecording && !replayMode) maybeRecordSnapshot('win');
+    won=true;setMsg(t('stagePassed',{n:6}));scheduleNextStage(6,7);if(replayRecording && !replayMode) maybeRecordSnapshot('win');
   }
   else if(stage===7){
     if(a6>0||a5>0||a4>0||a3>0||a2>0||a1>0) return;
-    won=true;setMsg('Этап 7 пройден!');scheduleNextStage(7,8);if(replayRecording && !replayMode) maybeRecordSnapshot('win');
+    won=true;setMsg(t('stagePassed',{n:7}));scheduleNextStage(7,8);if(replayRecording && !replayMode) maybeRecordSnapshot('win');
   }
   else if(stage===8){
     if(a7>0||a6>0||a5>0||a4>0||a3>0||a2>0||a1>0) return;
-    won=true; setMsg('Этап 8 пройден! Открываем этап 9…');
+    won=true; setMsg(t('stage8PassedOpening9'));
     scheduleNextStage(8,9);
     if(replayRecording && !replayMode) maybeRecordSnapshot('win');
   }
@@ -3555,21 +3586,21 @@ function restartFull(){
   if(replayMode) return;
   clrT(); stage=startStage; paused=false; movesPerStage=[0,0,0,0,0,0,0,0];
   initCampaignSession();
-  const sb=gel('stop-btn'); if(sb){sb.classList.remove('active');sb.textContent='⏸ Стоп';}
+  const sb=gel('stop-btn'); if(sb){sb.classList.remove('active');sb.textContent=t('btnStop');}
   loadStage();
 }
 function toggleStop(){
   if(replayMode) return;
   paused=!paused;
   const btn=gel('stop-btn');
-  if(paused){ clrT(); btn.textContent='▶ Продолжить'; btn.classList.add('active'); }
-  else{ btn.textContent='⏸ Стоп'; btn.classList.remove('active'); resumeTick(); }
+  if(paused){ clrT(); btn.textContent=t('btnResume'); btn.classList.add('active'); }
+  else{ btn.textContent=t('btnStop'); btn.classList.remove('active'); resumeTick(); }
 }
 function resetStage(){
   if(replayMode) return;
   clrT(); paused=false;
   const sb=gel('stop-btn');
-  if(sb){ sb.textContent='⏸ Стоп'; sb.classList.remove('active'); }
+  if(sb){ sb.textContent=t('btnStop'); sb.classList.remove('active'); }
   if(stage>=1&&stage<=8) movesPerStage[stage-1]=0;
   loadStage();
 }
@@ -3585,7 +3616,7 @@ function goToSetup(){
   hideVictoryOverlay();
   won=false;
   clrT(); paused=false;
-  const sb=gel('stop-btn'); if(sb){sb.textContent='⏸ Стоп';sb.classList.remove('active');}
+  const sb=gel('stop-btn'); if(sb){sb.textContent=t('btnStop');sb.classList.remove('active');}
   gel('game').style.display='none';
   gel('setup').style.display='flex';
   updateReplayMenuButtons();
@@ -3601,7 +3632,7 @@ function fullReset(){
   campaignMovesTotal=0;
   campaignHistory=[];
   gameStarted=false;
-  const sb=gel('stop-btn'); if(sb){sb.textContent='⏸ Стоп';sb.classList.remove('active');}
+  const sb=gel('stop-btn'); if(sb){sb.textContent=t('btnStop');sb.classList.remove('active');}
   document.querySelectorAll('.stage-sel').forEach((b,i)=>b.classList.toggle('active',i===0));
   gel('game').style.display='none';
   gel('setup').style.display='flex';
@@ -3640,7 +3671,7 @@ function showLeaderboard(){
   const el=gel('lb-content');
   if(!el||el===_stub) return;
   if(!scores.length){
-    el.innerHTML='<p style="color:#666;font-size:13px;">Пока нет результатов. Пройди все 8 этапов!</p>';
+    el.innerHTML='<p style="color:#666;font-size:13px;">'+t('noResultsYet')+'</p>';
   } else {
     const medals=['🥇','🥈','🥉'];
     el.innerHTML=scores.map((s,i)=>{
@@ -3648,10 +3679,10 @@ function showLeaderboard(){
       const lastIdx=(Array.isArray(s.stages)&&s.stages.length>=8)?7:(Array.isArray(s.stages)&&s.stages.length>=7)?6:(Array.isArray(s.stages)&&s.stages.length===6)?5:-1;
       if(Array.isArray(s.stages)&&(s.stages.length===6||s.stages.length===7||s.stages.length===8)){
         stagesBlock=`<div style="display:flex;flex-wrap:wrap;gap:6px 10px;margin-top:4px;font-size:12px;font-weight:600;color:#ccc;">${
-          s.stages.map((n,si)=>`<span style="color:${si===lastIdx?'#E8A020':'#aaa'};">Э${si+1}: ${n}</span>`).join('')
+          s.stages.map((n,si)=>`<span style="color:${si===lastIdx?'#E8A020':'#aaa'};">${t('stageAbbrevColon',{n:si+1,moves:n})}</span>`).join('')
         }</div>`;
       } else if(typeof s.moves==='number'){
-        stagesBlock=`<div style="margin-top:4px;font-size:11px;color:#666;">Старый формат: всего ${s.moves} ходов</div>`;
+        stagesBlock=`<div style="margin-top:4px;font-size:11px;color:#666;">${t('oldFormatTotalMoves',{moves:s.moves})}</div>`;
       }
       return `<div style="padding:10px 0;border-bottom:1px solid #2a2a2a;">
         <div style="display:flex;align-items:flex-start;gap:10px;">
@@ -3713,7 +3744,7 @@ const LS_REPLAY_CHK='kolobok_replay_check';
         try{
           startReplayFromJson(JSON.parse(String(r.result||'')));
         }catch(err){
-          alert(err&&err.message?err.message:'Не удалось прочитать файл.');
+          alert(err&&err.message?err.message:t('errorCouldNotReadFile'));
         }
       };
       r.readAsText(f);
@@ -3721,17 +3752,28 @@ const LS_REPLAY_CHK='kolobok_replay_check';
     });
   }
 })();
+
+document.querySelectorAll('[data-lang-set]').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    KI18N.setLang(btn.getAttribute('data-lang-set'));
+  });
+});
+window.kolobokOnLangChange=function(){
+  refreshCounters();
+  if(gel('lb-modal').style.display==='flex') showLeaderboard();
+};
+KI18N.applyStatic();
 </script>
 <!-- Leaderboard modal -->
 <div id="lb-modal" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.85);z-index:5000;align-items:center;justify-content:center;">
   <div id="lb-panel" style="background:#1e1e1e;border-radius:14px;max-width:560px;width:92%;max-height:80vh;overflow-y:auto;padding:1.5rem;border:1px solid #333;position:relative;">
     <button onclick="gel('lb-modal').style.display='none'" style="position:absolute;top:0.75rem;right:0.75rem;background:#333;border:none;width:28px;height:28px;border-radius:50%;font-size:14px;cursor:pointer;color:#aaa;z-index:1;">✕</button>
-    <div class="screen-title-bar">Колобок и его команда</div>
-    <h2 style="font-size:17px;font-weight:600;margin-bottom:1rem;color:#fff;">🏆 Таблица чемпионов</h2>
+    <div class="screen-title-bar" data-i18n="pageTitle">Колобок и его команда</div>
+    <h2 style="font-size:17px;font-weight:600;margin-bottom:1rem;color:#fff;" data-i18n="leaderboardTitle">🏆 Таблица чемпионов</h2>
     <div id="lb-content"></div>
     <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:1rem;">
-      <button type="button" onclick="gel('lb-modal').style.display='none';fullReset();" style="padding:8px 16px;font-size:13px;cursor:pointer;border-radius:8px;border:1px solid #E8A020;background:#2a2210;color:#E8A020;font-weight:600;">К началу</button>
-      <button type="button" onclick="clearLeaderboard()" style="padding:8px 16px;font-size:12px;cursor:pointer;border-radius:8px;border:1px solid #444;background:#2a2a2a;color:#666;">Очистить</button>
+      <button type="button" onclick="gel('lb-modal').style.display='none';fullReset();" data-i18n="btnToStartLb" style="padding:8px 16px;font-size:13px;cursor:pointer;border-radius:8px;border:1px solid #E8A020;background:#2a2210;color:#E8A020;font-weight:600;">К началу</button>
+      <button type="button" onclick="clearLeaderboard()" data-i18n="btnClearLb" style="padding:8px 16px;font-size:12px;cursor:pointer;border-radius:8px;border:1px solid #444;background:#2a2a2a;color:#666;">Очистить</button>
     </div>
   </div>
 </div>
